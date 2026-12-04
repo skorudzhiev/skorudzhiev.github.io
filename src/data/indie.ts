@@ -178,17 +178,17 @@ const indieProjectRecords: IndieProject[] = [
     status: "live",
     statusLabel: "Live product",
     startedAt: "2025-08-04",
-    lastUpdatedAt: "2026-11-16",
+    lastUpdatedAt: "2026-12-04",
     summary:
       "A Chrome extension that gives Google Keep stronger folder organization, focused note workflows, and local-first preferences.",
     currentState:
-      "Merged version 0.0.8.3 work limits Free workspaces to three active sidebar items, including groups, with a selection users can change at any time. Locked items remain visible and exportable, and Pro restores the saved hierarchy. Eligible email verification in the extension starts a seven-day trial; the website retains an explicit trial button. Eligible profiles that used an earlier trial or transition can receive a 14-day grace period. Optional usage sharing is presented inline. Store publication of this candidate and any retention or conversion improvement remain unconfirmed.",
+      "Store version 0.0.8.5 is recorded as published. Prepared version 0.0.8.6 makes the original Keep label visibility toggle consistent across Free, Pro, and trial workspaces, including unlinked labels. Production packaging now enforces the intended three-item Free allowance and keeps Preview artifacts separate; the corrected Store replacement remains unpublished. Recent refinements also fix selection-checkbox alignment and show the installed version in popup Settings. A live Christmas offer gives eligible Free and trial accounts a first year of annual Pro for €24, renewing at €48/year, with new promotional checkouts closing at midnight on January 1, 2027, Europe/Sofia. Existing organization stays preserved. No retention, conversion, or sales improvement is established.",
     progressStage: 5,
     progressLabel: "Shipped, listening, improving",
     lesson:
       "Browser-extension quality depends as much on defensive DOM behavior and clear permission boundaries as it does on the visible feature.",
     nextObjective:
-      "Validate the exact 0.0.8.3 package and confirm Store publication, then evaluate Free workspace selection, the trial journey, and returning use from opted-in observations.",
+      "Replace the published Store package with the verified 0.0.8.6 correction, confirm publication, and evaluate Free workspace selection, the trial journey, and the seasonal offer from observed outcomes.",
     capabilities: ["Chrome extension", "Svelte", "Local-first", "Fixture E2E"],
     milestones: [
       {
@@ -261,6 +261,21 @@ const indieProjectRecords: IndieProject[] = [
         label: "Free workspace selection and trial signup are refined",
         description: "Merged 0.0.8.3 work adds a changeable three-item Free workspace, preserves access to locked items for viewing and export, and starts eligible extension trials through email verification. Store publication remains unconfirmed.",
       },
+      {
+        date: "2026-12-01",
+        label: "Free selection and installed-version guidance improve",
+        description: "Merged 0.0.8.4 work fixes selection-checkbox alignment, hides the native Keep label list after the first Free selection, and shows the installed extension version in popup Settings.",
+      },
+      {
+        date: "2026-12-03",
+        label: "A bounded Christmas annual offer goes live",
+        description: "Eligible Free and trial accounts can start annual Pro at €24 for the first year, then €48/year. New promotional checkouts close at midnight on January 1, 2027, Europe/Sofia; existing paid subscriptions keep their terms. Availability does not establish purchases or conversion gains.",
+      },
+      {
+        date: "2026-12-04",
+        label: "The next Store correction is verified",
+        description: "Prepared 0.0.8.6 makes the native-label visibility toggle cover the whole label list across access modes while preserving setup and system navigation. Merged build safeguards separate Preview artifacts from enforcing production packages. Exact-package acceptance passed; replacing published Store 0.0.8.5 remains outstanding.",
+      },
     ],
     metrics: [
       {
@@ -297,11 +312,11 @@ const indieProjectRecords: IndieProject[] = [
     status: "live",
     statusLabel: "Live product",
     startedAt: "2025-09-01",
-    lastUpdatedAt: "2026-11-10",
+    lastUpdatedAt: "2026-12-02",
     summary:
       "A local-first desktop application for exploring contribution patterns, repository activity, and the rhythm behind a body of Git work.",
     currentState:
-      "GitGlow runs on macOS, Windows, and Linux. Published version 2.0.8 adds approximate active minutes based on foreground interaction, feature navigation, and selected completed workflows to product analytics. Analytics is on by default, existing opt-outs are preserved, and anyone can turn it off in Settings for free. It excludes repository contents, paths, prompts, account identity, and arbitrary text. Session recording and automatic interaction capture are disabled. The macOS build is signed and notarized, and the Windows installer is unsigned. The release verification covered packages for Windows and Linux.",
+      "GitGlow runs on macOS, Windows, and Linux. Published version 2.0.9 corrects desktop usage reporting: backgrounding flushes accumulated active minutes, document exit records one session end, and replay-pin events count successful pins rather than unpins. Session events now use the current phase across repository views, Settings, and GitHub authentication. Analytics remains on by default, preserves existing opt-outs, and has a free Settings off switch. It excludes repository contents, paths, prompts, account identity, and arbitrary text; session recording and automatic interaction capture remain disabled. Downloads include a signed and notarized universal macOS build, plus unsigned Windows x64 and Linux x86_64/ARM64 packages. The event-delivery regression passed in a browser with simulated desktop integration; packaged-webview delivery and live analytics storage remain unverified.",
     progressStage: 5,
     progressLabel: "Released, operating, learning",
     lesson:
@@ -384,6 +399,11 @@ const indieProjectRecords: IndieProject[] = [
         date: "2026-11-10",
         label: "Version 2.0.8 expands optional product analytics",
         description: "The release adds approximate active time and selected completed-workflow events, with an updated privacy notice and the existing free opt-out.",
+      },
+      {
+        date: "2026-12-02",
+        label: "Version 2.0.9 corrects desktop usage reporting",
+        description: "Published downloads fix repeated session ends on backgrounding, share current session context across views, and record replay pins only after success. Existing analytics choices remain respected. Browser verification covers request delivery across reload; historical event totals do not establish active installations.",
       },
     ],
     metrics: [
@@ -1156,7 +1176,7 @@ const indieProjectRecords: IndieProject[] = [
   },
 ];
 
-export const indieSnapshotDate = "2026-11-27";
+export const indieSnapshotDate = "2026-12-04";
 
 function validateIndieProjectRecords(projects: IndieProject[]) {
   const ids = new Set<string>();
