@@ -47,6 +47,8 @@ test("publishes a printable CV with current and past roles", async ({ page }) =>
   for (const company of ["Pollard Digital Solutions", "Roller Gaming", "Clue", "Xapo Bank", "SumUp"]) {
     await expect(page.locator(".cv-company").filter({ hasText: company })).toHaveCount(1);
   }
+  const currentRole = page.locator(".cv-role").filter({ hasText: "Pollard Digital Solutions" });
+  await expect(currentRole.getByRole("listitem").filter({ hasText: "Presented a one-hour internal engineering talk on when to run coding agents in parallel and how to verify their work before merging." })).toBeVisible();
   await expect(page.getByRole("button", { name: "Save as PDF" })).toBeVisible();
   await expect(page.getByRole("img", { name: "Portrait of Stoyan Korudzhiev" })).toBeVisible();
   // The primary navigation is collapsed behind the menu button on mobile, so match the link without requiring visibility.
@@ -67,8 +69,8 @@ test("gives every writing card a short article preview", async ({ page }) => {
   await page.goto("/writing/", { waitUntil: "domcontentloaded" });
 
   const cards = page.locator(".writing-card");
-  await expect(cards).toHaveCount(10);
-  await expect(cards.locator(".writing-preview")).toHaveCount(10);
+  await expect(cards).toHaveCount(11);
+  await expect(cards.locator(".writing-preview")).toHaveCount(11);
 
   const previews = await cards.locator(".writing-preview").allTextContents();
   expect(previews.every((preview) => preview.trim().length > 0)).toBe(true);
@@ -139,5 +141,18 @@ test("persists the two-state theme across the personal site and Indie Log", asyn
   await page.getByRole("button", { name: "Switch to light theme" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#eee7d8");
+  await expectNoHorizontalOverflow(page);
+});
+
+test("opens the coding agent field note from Writing", async ({ page }) => {
+  const title = "When is a second coding agent worth it?";
+  const route = "/writing/when-is-a-second-coding-agent-worth-it/";
+  await page.goto("/writing/", { waitUntil: "domcontentloaded" });
+  const card = page.locator(".writing-card").filter({ hasText: title });
+  await card.getByRole("link", { name: "Read the article" }).click();
+  await expect(page).toHaveURL(new RegExp(route + "$"));
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://skorudzhiev.github.io" + route);
+  await expect(page.getByRole("heading", { name: "When I’d keep one owner" })).toBeVisible();
   await expectNoHorizontalOverflow(page);
 });

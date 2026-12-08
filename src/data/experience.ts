@@ -38,6 +38,7 @@ export const roles: Role[] = [
       "Work on browser-based iLottery experiences in Vue, TypeScript, and Phaser.",
       "Carry Android tech-lead practices into the web team: architecture boundaries, code review, and test discipline.",
       "Continue to support the white-label Android app.",
+      "Presented a one-hour internal engineering talk on when to run coding agents in parallel and how to verify their work before merging.",
     ],
     stack: ["Vue", "TypeScript", "Phaser", "Kotlin", "Jetpack Compose"],
   },
