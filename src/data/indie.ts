@@ -178,17 +178,17 @@ const indieProjectRecords: IndieProject[] = [
     status: "live",
     statusLabel: "Live product",
     startedAt: "2025-08-04",
-    lastUpdatedAt: "2026-12-04",
+    lastUpdatedAt: "2026-12-08",
     summary:
       "A Chrome extension that gives Google Keep stronger folder organization, focused note workflows, and local-first preferences.",
     currentState:
-      "Store version 0.0.8.5 is recorded as published. Prepared version 0.0.8.6 makes the original Keep label visibility toggle consistent across Free, Pro, and trial workspaces, including unlinked labels. Production packaging now enforces the intended three-item Free allowance and keeps Preview artifacts separate; the corrected Store replacement remains unpublished. Recent refinements also fix selection-checkbox alignment and show the installed version in popup Settings. A live Christmas offer gives eligible Free and trial accounts a first year of annual Pro for €24, renewing at €48/year, with new promotional checkouts closing at midnight on January 1, 2027, Europe/Sofia. Existing organization stays preserved. No retention, conversion, or sales improvement is established.",
+      "Latest merged extension work prepares version 0.0.8.7 and fixes adding a third active Free item in migrated workspaces, preserving saved organization and the three-item limit. Active rows also appear reliably after loading. The native Keep label visibility correction and production packaging safeguards remain included; publication of the latest Store package has not been independently confirmed. Website guidance now explains current Free limits, preserved and exportable saved items, and explicit trial activation without historical version numbers. The Christmas annual offer remains €24 for the first year, then €48/year, through December 31, 2026, Europe/Sofia, with clearer email-code sign-in. A separate, unchecked offers opt-in keeps promotional consent independent from release announcements and account access. No retention, conversion, or sales improvement is established.",
     progressStage: 5,
     progressLabel: "Shipped, listening, improving",
     lesson:
       "Browser-extension quality depends as much on defensive DOM behavior and clear permission boundaries as it does on the visible feature.",
     nextObjective:
-      "Replace the published Store package with the verified 0.0.8.6 correction, confirm publication, and evaluate Free workspace selection, the trial journey, and the seasonal offer from observed outcomes.",
+      "Confirm the latest Store package and observe migrated Free workspaces, explicit trial signup, and the seasonal offer before drawing outcome conclusions.",
     capabilities: ["Chrome extension", "Svelte", "Local-first", "Fixture E2E"],
     milestones: [
       {
@@ -275,6 +275,16 @@ const indieProjectRecords: IndieProject[] = [
         date: "2026-12-04",
         label: "The next Store correction is verified",
         description: "Prepared 0.0.8.6 makes the native-label visibility toggle cover the whole label list across access modes while preserving setup and system navigation. Merged build safeguards separate Preview artifacts from enforcing production packages. Exact-package acceptance passed; replacing published Store 0.0.8.5 remains outstanding.",
+      },
+      {
+        date: "2026-12-07",
+        label: "Migrated Free workspaces regain their remaining slot",
+        description: "Merged 0.0.8.7 work counts active items when adding to a migrated workspace and restores active rows after loading. Regression checks cover adding a third item, reload persistence, saved-item preservation, and blocking a fourth; the fix PR itself did not publish a Store package.",
+      },
+      {
+        date: "2026-12-08",
+        label: "Plan guidance and promotional consent become clearer",
+        description: "Website changes explain current Free limits and trial activation, simplify the Christmas deadline, and clarify email-code sign-in. An independent, unchecked offers checkbox separates promotional consent from release announcements and account access; adding the opt-in does not send promotional mail.",
       },
     ],
     metrics: [
@@ -984,11 +994,11 @@ const indieProjectRecords: IndieProject[] = [
     status: "active-build",
     statusLabel: "Private operations system",
     startedAt: "2026-08-07",
-    lastUpdatedAt: "2026-11-02",
+    lastUpdatedAt: "2026-12-08",
     summary:
       "A private campaign workspace for drafting, reviewing, and coordinating social content, newsletters, and community follow-ups with explicit approval before delivery.",
     currentState:
-      "Hypeford combines a campaign desk, saved profile previews, multi-project planning, and device-local calendar times. Postiz read-back and local campaign associations have been repaired without changing provider posts. Publishing is user-owned, with copy and export first and a private Buffer CSV/media handoff. The landing page now explains agent outcomes and a shorter signup path. Private launch work adds guarded checkout and recovery, usage limits, and email controls, while charging, customer admission, and operational email remain disabled. Newsletter execution remains simulation-only, and Community Desk retains manual engagement and approvals with live adapters pending. Private acceptance work does not establish production capacity or a public product launch.",
+      "Hypeford combines a campaign desk, saved profile previews, multi-project planning, and device-local calendar times. Postiz read-back and local campaign associations have been repaired without changing provider posts. Merged work adds reversible archiving for unsent campaigns, preserving their content and keeping archive actions local. Connection alerts now distinguish background synchronization from manual verification and explain the next step; deployment of these latest changes remains unconfirmed. Publishing is user-owned, with copy and export first and a private Buffer CSV/media handoff. The landing page now explains agent outcomes and a shorter signup path. Private launch work adds guarded checkout and recovery, usage limits, and email controls, while charging, customer admission, and operational email remain disabled. Newsletter execution remains simulation-only, and Community Desk retains manual engagement and approvals with live adapters pending. Private acceptance work does not establish production capacity or a public product launch.",
     progressStage: 4,
     progressLabel: "Connected workflow, guarded writes",
     lesson:
@@ -1070,6 +1080,16 @@ const indieProjectRecords: IndieProject[] = [
         date: "2026-11-02",
         label: "Campaign read-back regains reliability",
         description: "Private synchronization fixes restore delivery read-back and local campaign associations without modifying provider posts or expanding publishing access.",
+      },
+      {
+        date: "2026-12-07",
+        label: "Unsent campaigns can leave the active workspace reversibly",
+        description: "Merged work adds local archive and restore for unsent drafts, preserving content and requiring a fresh preview after restoration. Campaigns with approval or delivery evidence stay protected, and archiving does not contact the publishing provider. Live deployment remains unconfirmed.",
+      },
+      {
+        date: "2026-12-08",
+        label: "Connection alerts explain what needs attention",
+        description: "Merged work separates synchronization failures from manual connection checks and explains their publishing implications and recovery steps. Generic notices stay in the app, while notification preferences and duplicate suppression remain respected; live alert delivery is not established by tests.",
       },
     ],
     metrics: [
@@ -1176,7 +1196,7 @@ const indieProjectRecords: IndieProject[] = [
   },
 ];
 
-export const indieSnapshotDate = "2026-12-04";
+export const indieSnapshotDate = "2026-12-11";
 
 function validateIndieProjectRecords(projects: IndieProject[]) {
   const ids = new Set<string>();
