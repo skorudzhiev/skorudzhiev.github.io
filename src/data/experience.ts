@@ -20,7 +20,7 @@ export const profile = {
   location: "Sofia, Bulgaria (CET/CEST)",
   androidSince: "April 2019",
   summary:
-    "Senior Software Engineer with 7+ years building production Android apps for fintech, health tech, and iLottery. At Pollard Digital Solutions, I work on both the Android app and the web frontend. Previously, I led the Android team at Roller Gaming for about two years. Outside my day job I design, build, and ship my own desktop, browser, mobile, and web products.",
+    "Senior Software Engineer with 7+ years building production Android apps for fintech, health tech, and iLottery. At Pollard Digital Solutions, I work on both the Android app and the web frontend. At Roller Gaming, I spent about two years as tech lead for a small group of Android engineers within one product team. Outside my day job I design, build, and ship my own desktop, browser, mobile, and web products.",
 };
 
 export const roles: Role[] = [
@@ -50,9 +50,9 @@ export const roles: Role[] = [
     industry: "iLottery",
     location: "Sofia, Bulgaria",
     summary:
-      "Led Android development on a white-label, multi-flavour iLottery application delivered to lottery operators.",
+      "Served as tech lead for a small group of Android engineers within a team building a white-label iLottery app.",
     highlights: [
-      "Led the Android team, mentoring engineers through code review and pair programming.",
+      "Mentored Android engineers through code reviews and pair programming.",
       "Built the white-label, multi-flavour app with Kotlin Coroutines, Flow, and Jetpack Compose.",
       "Led a codebase-wide refactor to improve reuse and maintainability across client flavours.",
       "Brought the codebase to roughly 90% unit-test coverage.",
@@ -172,7 +172,7 @@ export const skillGroups = [
   },
   {
     label: "Leadership",
-    items: ["Tech lead for an Android team", "Mentoring & pair programming", "Client & stakeholder discussions", "Scrum / Jira"],
+    items: ["Tech lead for a small group of Android engineers", "Mentoring & pair programming", "Client & stakeholder discussions", "Scrum / Jira"],
   },
 ];
 
