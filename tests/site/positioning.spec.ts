@@ -48,7 +48,9 @@ test("publishes a printable CV with current and past roles", async ({ page }) =>
     await expect(page.locator(".cv-company").filter({ hasText: company })).toHaveCount(1);
   }
   const currentRole = page.locator(".cv-role").filter({ hasText: "Pollard Digital Solutions" });
-  await expect(currentRole.getByRole("listitem").filter({ hasText: "Presented a one-hour internal engineering talk on when to run coding agents in parallel and how to verify their work before merging." })).toBeVisible();
+  const highlights = currentRole.getByRole("listitem");
+  await expect(highlights.filter({ hasText: /Android.*Kotlin/ })).toBeVisible();
+  await expect(highlights.filter({ hasText: /web frontend.*Vue/ })).toBeVisible();
   await expect(page.getByRole("button", { name: "Save as PDF" })).toBeVisible();
   await expect(page.getByRole("img", { name: "Portrait of Stoyan Korudzhiev" })).toBeVisible();
   // The primary navigation is collapsed behind the menu button on mobile, so match the link without requiring visibility.

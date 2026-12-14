@@ -20,7 +20,7 @@ export const profile = {
   location: "Sofia, Bulgaria (CET/CEST)",
   androidSince: "April 2019",
   summary:
-    "Senior Software Engineer with 7+ years of building production Android apps for fintech, health tech, and iLottery. I led the Android team on a white-label iLottery product for about two years, and I now work in Vue, TypeScript, and Phaser too. Outside my day job I design, build, and ship my own desktop, browser, mobile, and web products.",
+    "Senior Software Engineer with 7+ years building production Android apps for fintech, health tech, and iLottery. At Pollard Digital Solutions, I work on both the Android app and the web frontend. Previously, I led the Android team at Roller Gaming for about two years. Outside my day job I design, build, and ship my own desktop, browser, mobile, and web products.",
 };
 
 export const roles: Role[] = [
@@ -33,14 +33,13 @@ export const roles: Role[] = [
     industry: "iLottery",
     location: "Sofia, Bulgaria",
     summary:
-      "Senior Software Engineer on iLottery products. My work has expanded from Android into the web frontend.",
+      "I work on iLottery products for Android and the web.",
     highlights: [
-      "Work on browser-based iLottery experiences in Vue, TypeScript, and Phaser.",
-      "Carry Android tech-lead practices into the web team: architecture boundaries, code review, and test discipline.",
-      "Continue to support the white-label Android app.",
-      "Presented a one-hour internal engineering talk on when to run coding agents in parallel and how to verify their work before merging.",
+      "Maintain the white-label Android app using Kotlin and Jetpack Compose.",
+      "Build the web frontend using Vue, TypeScript, and Phaser.",
+      "Review frontend code with a focus on component boundaries and automated tests.",
     ],
-    stack: ["Vue", "TypeScript", "Phaser", "Kotlin", "Jetpack Compose"],
+    stack: ["Kotlin", "Jetpack Compose", "Vue", "TypeScript", "Phaser"],
   },
   {
     id: "roller-gaming",
