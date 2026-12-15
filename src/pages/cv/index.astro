@@ -6,7 +6,9 @@ import { earlierRoles, education, independentWork, profile, roles, skillGroups }
 
 <BaseLayout
   title="CV"
-  description="CV for Stoyan Korudzhiev: Senior Software Engineer with 7+ years of production Android work in fintech, health tech, and iLottery, Android tech lead experience, and current work on Android and web apps at Pollard Digital Solutions."
+  footerTagline={`${profile.headline} · ${profile.focus}`}
+  knowsAbout={["Android", "Kotlin", "Jetpack Compose", "Software architecture", "Technical leadership"]}
+  description="CV for Stoyan Korudzhiev: Senior Software Engineer with 7+ years of experience building Android apps in fintech, health tech, and iLottery, including two years as an Android tech lead."
 >
   <header class="page-intro cv-intro shell">
     <p class="eyebrow">Curriculum vitae</p>
@@ -50,7 +52,7 @@ import { earlierRoles, education, independentWork, profile, roles, skillGroups }
             <h3>{role.title}</h3>
             <p class="cv-company">{role.company}</p>
             <p>{role.summary}</p>
-            <ul>{role.highlights.map((item) => <li>{item}</li>)}</ul>
+            {role.highlights.length > 0 && <ul>{role.highlights.map((item) => <li>{item}</li>)}</ul>}
             <p class="cv-stack">{role.stack.join(" · ")}</p>
           </div>
         </article>

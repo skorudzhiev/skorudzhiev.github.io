@@ -16,11 +16,11 @@ export interface Role {
 
 export const profile = {
   headline: "Senior Software Engineer",
-  focus: "Android · Frontend · Tech leadership",
+  focus: "Android · Kotlin · Tech leadership",
   location: "Sofia, Bulgaria (CET/CEST)",
   androidSince: "April 2019",
   summary:
-    "Senior Software Engineer with 7+ years building production Android apps for fintech, health tech, and iLottery. At Pollard Digital Solutions, I work on both the Android app and the web frontend. At Roller Gaming, I spent about two years as tech lead for a small group of Android engineers within one product team. Outside my day job I design, build, and ship my own desktop, browser, mobile, and web products.",
+    "Senior Software Engineer with 7+ years building Android apps for fintech, health tech, and iLottery. At Roller Gaming, I spent about two years as tech lead for a small group of Android engineers within one product team. I also build and publish my own software.",
 };
 
 export const roles: Role[] = [
@@ -32,14 +32,9 @@ export const roles: Role[] = [
     end: "Present",
     industry: "iLottery",
     location: "Sofia, Bulgaria",
-    summary:
-      "I work on iLottery products for Android and the web.",
-    highlights: [
-      "Maintain the white-label Android app using Kotlin and Jetpack Compose.",
-      "Build the web frontend using Vue, TypeScript, and Phaser.",
-      "Review frontend code with a focus on component boundaries and automated tests.",
-    ],
-    stack: ["Kotlin", "Jetpack Compose", "Vue", "TypeScript", "Phaser"],
+    summary: "I maintain a white-label Android app for lottery operators using Kotlin and Jetpack Compose.",
+    highlights: [],
+    stack: ["Kotlin", "Jetpack Compose"],
   },
   {
     id: "roller-gaming",
@@ -129,10 +124,10 @@ export const independentWork = {
   summary:
     "I design, build, and ship my own software in the evenings, from first idea through release, pricing, documentation, and support.",
   highlights: [
-    "Continuum: a local-first calculation workspace on the web, with signed macOS, Windows, and Linux desktop companions.",
-    "GitGlow: a cross-platform desktop Git analytics client built with Rust, Tauri, and React.",
+    "Continuum: a local-first calculation workspace with signed desktop apps for macOS, Windows, and Linux.",
+    "GitGlow: a cross-platform desktop Git analytics client built with Rust and Tauri.",
     "SubKeep: a published Chrome extension with Stripe-backed Pro plans.",
-    "Green Compass: a mobile and web product built with Expo, Next.js, and Supabase.",
+    "Green Compass: a mobile app built with Expo and Supabase.",
   ],
 };
 
@@ -157,14 +152,6 @@ export const skillGroups = [
   {
     label: "Architecture & quality",
     items: ["Clean Architecture", "MVVM / MVI", "Modular codebases", "Unit testing & TDD", "MockK", "SOLID", "Code review"],
-  },
-  {
-    label: "Frontend & games",
-    items: ["Vue", "TypeScript", "Phaser", "React", "Svelte", "Astro"],
-  },
-  {
-    label: "Independent product stack",
-    items: ["Rust & Tauri", "Expo", "Next.js", "Supabase", "Stripe", "Chrome extensions"],
   },
   {
     label: "AI-assisted engineering",

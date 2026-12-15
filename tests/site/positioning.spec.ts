@@ -48,9 +48,11 @@ test("publishes a printable CV with current and past roles", async ({ page }) =>
     await expect(page.locator(".cv-company").filter({ hasText: company })).toHaveCount(1);
   }
   const currentRole = page.locator(".cv-role").filter({ hasText: "Pollard Digital Solutions" });
-  const highlights = currentRole.getByRole("listitem");
-  await expect(highlights.filter({ hasText: /Android.*Kotlin/ })).toBeVisible();
-  await expect(highlights.filter({ hasText: /web frontend.*Vue/ })).toBeVisible();
+  await expect(currentRole.getByText(/white-label Android app.*Kotlin/)).toBeVisible();
+  const frontendTerms = /front[ -]?end|\b(Vue|Phaser|TypeScript|React|Svelte|Next\.js)\b/i;
+  await expect(page.locator("body")).not.toContainText(frontendTerms);
+  await expect(page.locator('meta[name="description"]')).not.toHaveAttribute("content", frontendTerms);
+  await expect(page.locator('script[type="application/ld+json"]')).not.toContainText(frontendTerms);
   await expect(page.getByRole("button", { name: "Save as PDF" })).toBeVisible();
   await expect(page.getByRole("img", { name: "Portrait of Stoyan Korudzhiev" })).toBeVisible();
   // The primary navigation is collapsed behind the menu button on mobile, so match the link without requiring visibility.

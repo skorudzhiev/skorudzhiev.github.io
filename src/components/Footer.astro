@@ -1,12 +1,18 @@
 ---
 import { siteConfig } from "../site-config";
+
+interface Props {
+  tagline?: string;
+}
+
+const { tagline = "Senior Software Engineer · Android & frontend." } = Astro.props;
 ---
 
 <footer class="site-footer">
   <div class="shell footer-grid">
     <div>
       <a class="footer-name" href="/">{siteConfig.name}</a>
-      <p>Senior Software Engineer · Android &amp; frontend.</p>
+      <p>{tagline}</p>
     </div>
     <div class="footer-links" aria-label="Social links">
       <a href={siteConfig.social.github} rel="me noopener" target="_blank">GitHub ↗</a>
