@@ -994,16 +994,16 @@ const indieProjectRecords: IndieProject[] = [
     status: "active-build",
     statusLabel: "Private operations system",
     startedAt: "2026-08-07",
-    lastUpdatedAt: "2026-12-08",
+    lastUpdatedAt: "2026-12-16",
     summary:
       "A private campaign workspace for drafting, reviewing, and coordinating social content, newsletters, and community follow-ups with explicit approval before delivery.",
     currentState:
-      "Hypeford combines a campaign desk, saved profile previews, multi-project planning, and device-local calendar times. Postiz read-back and local campaign associations have been repaired without changing provider posts. Merged work adds reversible archiving for unsent campaigns, preserving their content and keeping archive actions local. Connection alerts now distinguish background synchronization from manual verification and explain the next step; deployment of these latest changes remains unconfirmed. Publishing is user-owned, with copy and export first and a private Buffer CSV/media handoff. The landing page now explains agent outcomes and a shorter signup path. Private launch work adds guarded checkout and recovery, usage limits, and email controls, while charging, customer admission, and operational email remain disabled. Newsletter execution remains simulation-only, and Community Desk retains manual engagement and approvals with live adapters pending. Private acceptance work does not establish production capacity or a public product launch.",
+      "Hypeford combines a campaign desk, saved profile previews, multi-project planning, and device-local calendar times. Merged campaign work adds editable planned dates, saved Pinterest drafts for review, and clearer confirmations during delivery. Unsent campaigns can be archived and restored locally, and connection alerts explain when action is needed. Publishing remains user-owned, with copy and export first and a private Buffer CSV/media handoff. Capacity checks were accepted for an invitation-only pilot. Customer admission, charging, and operational email remain disabled. Newsletter delivery remains in simulation, and Community Desk still uses manual engagement and approvals.",
     progressStage: 4,
     progressLabel: "Connected workflow, guarded writes",
     lesson:
       "Automation feels safer when the unavailable actions are visible, approval context is explicit, and a demo never pretends to contact a live service.",
-    nextObjective: "Resolve the remaining private-scope acceptance decision before customer admission; validate newsletter delivery and Community Desk adapters when demand requires them.",
+    nextObjective: "Reassess capacity before expanding pilot access and validate newsletter delivery and Community Desk adapters when demand requires them.",
     capabilities: ["Operations console", "MCP", "Marketing Brain", "Guarded writes"],
     milestones: [
       {
@@ -1090,6 +1090,11 @@ const indieProjectRecords: IndieProject[] = [
         date: "2026-12-08",
         label: "Connection alerts explain what needs attention",
         description: "Merged work separates synchronization failures from manual connection checks and explains their publishing implications and recovery steps. Generic notices stay in the app, while notification preferences and duplicate suppression remain respected; live alert delivery is not established by tests.",
+      },
+      {
+        date: "2026-12-16",
+        label: "Campaign review adds Pinterest drafts and editable dates",
+        description: "Merged changes let users save Pinterest posts for review and set or change planned dates on eligible drafts. Provider scheduling still requires explicit confirmation. Capacity checks were accepted for an invitation-only pilot.",
       },
     ],
     metrics: [
@@ -1196,7 +1201,7 @@ const indieProjectRecords: IndieProject[] = [
   },
 ];
 
-export const indieSnapshotDate = "2026-12-11";
+export const indieSnapshotDate = "2026-12-18";
 
 function validateIndieProjectRecords(projects: IndieProject[]) {
   const ids = new Set<string>();
