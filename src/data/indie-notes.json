@@ -1,0 +1,211 @@
+{
+  "continuum": {
+    "heading": "The maths outgrew the margin",
+    "paragraphs": [
+      "Continuum began with one line of text and a result in the margin. That worked for a quick estimate. What happened when the estimate was worth keeping?",
+      "In July, Pocket Scribe gave those calculations a place to start on the Mac. By October, a single document could travel between Quick Calculation, the full editor and Canvas. A calculation that started on one line could now run to dozens.",
+      "In version 1.3.1, you could give a group of calculations a name and fold it away. The result stayed easy to find. The working was still there when you wanted to check it."
+    ],
+    "illustration": "A calculator cottage works out six times seven and lights its windows.",
+    "dates": [
+      "2026-02-26",
+      "2026-07-30",
+      "2026-10-20",
+      "2026-11-13"
+    ]
+  },
+  "subkeep": {
+    "heading": "The first folder was the easy part",
+    "paragraphs": [
+      "At some point, finding a note in Google Keep can take longer than writing it. SubKeep began as a Chrome extension to put large collections in order.",
+      "Folders helped, but people had already spent time labelling their notes. In October, the focus shifted to that first move. You could pick an existing label, group it and undo the move if it felt wrong.",
+      "One small detail proved surprisingly important. If Keep and the extension spoke different languages, clicking a label still had to open the right set of notes."
+    ],
+    "illustration": "Coloured notes fly into a folder-shaped post office.",
+    "dates": [
+      "2025-08-04",
+      "2026-07-31",
+      "2026-10-01",
+      "2026-12-07"
+    ]
+  },
+  "cozy-tower-climber": {
+    "heading": "Sixteen ways to make the same jump",
+    "paragraphs": [
+      "Rafterkin started with Pip, a tower and a question. How much higher should a running start take you?",
+      "The answer depended on three things. How fast was Pip moving? How much speed carried into the jump? And once you left the platform, how much control did you still have?",
+      "The climb grew to sixteen towers and sixteen climbers. By late August each had a distinct silhouette, right down to the clothing. The test for a new outfit was simple. A saved run had to land on exactly the same ledge."
+    ],
+    "illustration": "A scarfed climber jumps from landing to landing on a clock tower.",
+    "dates": [
+      "2026-08-08",
+      "2026-08-13",
+      "2026-08-22"
+    ]
+  },
+  "pangolines": {
+    "heading": "One bubble becomes two problems",
+    "paragraphs": [
+      "Ricoscale started with a tiny pangolin and a shot that made the next shot harder. Hit one bubble and two smaller ones bounced back.",
+      "The first playable version settled how to move, fire and dodge. Arcade and campaign modes added power-ups and scores. By then the screen was busy enough to raise a question. Could you still tell where the next bubble would land?",
+      "Neon Canopy brought the same visual treatment to phones and desktops. The next decision depends on play. Would another level do more for the game than a better first minute?"
+    ],
+    "illustration": "One iridescent bubble splits in two above a resting pangolin.",
+    "dates": [
+      "2025-03-29",
+      "2025-06-12",
+      "2026-08-02"
+    ]
+  },
+  "dropstead": {
+    "heading": "A moment to change your mind",
+    "paragraphs": [
+      "In Tumbleworks, falling pieces gradually turn a job into a miniature scene. An early version gave players eighteen jobs to finish and a collection of little places to show for it.",
+      "That made an accidental drop particularly frustrating. Once a piece left your finger, there was barely time to realise it was heading for the wrong spot.",
+      "The fix lived in the animation. Slowing the visible descent of a dragged piece left a brief chance to cancel. The board kept the same rules, and old replays still worked."
+    ],
+    "illustration": "A crane lowers a red block, then lifts it before it lands.",
+    "dates": [
+      "2026-08-09",
+      "2026-08-10",
+      "2026-08-19"
+    ]
+  },
+  "lumen-reef": {
+    "heading": "How much of a reef can you read?",
+    "paragraphs": [
+      "Nodal Bloom began with a problem of scale. To route energy through a living reef you need to see the whole network. To understand why a connection is struggling you need to get close.",
+      "The first release put ten kinds of nodes into six regions. A wide view shows how the parts connect. Close-up dioramas reveal what each one does, and guided controls help explain how a local choice affects the reef.",
+      "The next test is a complete campaign on touch and desktop. Where does a player first lose track of the source of the pressure?"
+    ],
+    "illustration": "A pulse travels between jewels on a coral reef.",
+    "dates": [
+      "2026-08-11"
+    ]
+  },
+  "green-compass": {
+    "heading": "What can I do today?",
+    "paragraphs": [
+      "A climate roadmap stretches years into the future. A person opening a phone might have a few minutes. Green Compass began by trying to make those two time scales meet.",
+      "The first public site paired the mission with practical guidance. In spring 2025, the web and mobile teams began working from shared content. That gave the collaboration a common way to describe what people could do.",
+      "An August 2026 redesign made that distinction easier to see. The test for every page is whether a reader can tell what they can act on today and what’s still on the roadmap."
+    ],
+    "illustration": "A brass compass needle swings above miniature trees.",
+    "dates": [
+      "2024-12-05",
+      "2025-04-18",
+      "2026-08-08"
+    ]
+  },
+  "gitglow": {
+    "heading": "What happened on Tuesday?",
+    "paragraphs": [
+      "A green square can tell you Tuesday was busy. It can’t tell you which change broke a test, or whether the fix you reviewed is still the one in front of you.",
+      "GitGlow began as a way to explore local Git history. A year later, version 2.0 brought the work itself into view. You could inspect a diff, stage a change and draft the commit in the same window.",
+      "That introduced a subtler problem. What if the repository changed while you were reading? Version 2.0.5 refreshed the selected diff so the change on screen matched the one you were reviewing."
+    ],
+    "illustration": "Windows light up across an observatory like a calendar of commits.",
+    "dates": [
+      "2025-09-01",
+      "2026-09-13",
+      "2026-10-01",
+      "2026-12-02"
+    ]
+  },
+  "velumis": {
+    "heading": "The cost of a course correction",
+    "paragraphs": [
+      "To move forward in Masswake, you throw part of yourself backwards. Push harder and you arrive with less mass for the next turn. That single rule carried the first playable realm.",
+      "The campaign grew to sixty arenas across eight realms. Rivals and new abilities complicated the choices, but a recorded run still had to unfold the same way when replayed.",
+      "Each realm eventually gained its own spatial soundscape and a wider view. Even with all that space to explore, the smallest course correction still had a price."
+    ],
+    "illustration": "A bright satellite leaves a trail around a purple planet.",
+    "dates": [
+      "2026-08-10",
+      "2026-08-11",
+      "2026-08-13",
+      "2026-08-22"
+    ]
+  },
+  "thin-shell": {
+    "heading": "The unfinished command",
+    "paragraphs": [
+      "Imagine typing half a command, shrinking the terminal to a single row and returning an hour later. The cursor should still be waiting exactly where you left it.",
+      "That small expectation shaped ThinShell’s first macOS build. Both window sizes share a running shell. The directory, scrollback, unfinished input and running jobs stay together when the window changes shape.",
+      "The beta has a particularly useful test ahead of it. Live in that single row long enough to find out which ordinary shell habits still break the illusion."
+    ],
+    "illustration": "A terminal types a command while its cursor blinks.",
+    "dates": [
+      "2026-08-07"
+    ]
+  },
+  "lattice": {
+    "heading": "A draft with a memory",
+    "paragraphs": [
+      "An idea can start as a note, turn into a clip and end up in a campaign. By the time feedback arrives, the reason for the original edit can be hard to find.",
+      "Lattice began by keeping source material, notes and context together inside a project. The next pass connected that material to drafts, a visual gallery and feedback.",
+      "Now it’s possible to trace a response back to the source that prompted the work. The next editorial job is deciding which steps earn their place along the way."
+    ],
+    "illustration": "A shuttle carries thread across a flowered tapestry.",
+    "dates": [
+      "2026-03-31",
+      "2026-04-08"
+    ]
+  },
+  "postiz-chat-bridge": {
+    "heading": "The space between ready and sent",
+    "paragraphs": [
+      "A draft can look finished while its destination is still wrong. Hypeford began with a way to preview a campaign and see exactly what a person was being asked to approve.",
+      "The harder cases came after approval. One delivery could succeed while another needed a retry. The desk had to show what happened to each item before anyone tried again.",
+      "By December, even putting a draft away involved a decision. An unsent campaign could be archived and restored locally. Sending it later meant taking a fresh look at the preview."
+    ],
+    "illustration": "A brass press prints a draft and stamps a check mark.",
+    "dates": [
+      "2026-08-07",
+      "2026-08-17",
+      "2026-09-08",
+      "2026-12-07"
+    ]
+  },
+  "attik": {
+    "heading": "Two names for the same mug",
+    "paragraphs": [
+      "One person calls it a mug. Somebody else searches for чаша. A household inventory is only useful if both searches lead back to the same shelf.",
+      "Attik began with private records and search in English and Bulgarian. Then came the question of where something belonged. A room can contain a cabinet, and a cabinet can contain several boxes.",
+      "The October interface brought nested places, language corrections and reversible edits together. Finding the mug is half the test. Put it away somewhere else and try again."
+    ],
+    "illustration": "A cupboard labels the same white cup in English and Bulgarian.",
+    "dates": [
+      "2026-07-31",
+      "2026-08-15",
+      "2026-09-19",
+      "2026-10-22"
+    ]
+  },
+  "tendli": {
+    "heading": "The second morning",
+    "paragraphs": [
+      "The first meeting with a tiny virtual companion is easy to picture. The second morning is harder. What would bring someone back to check in?",
+      "Tendli began in July 2025. In four days the experiment went from a Flutter foundation for mobile, desktop and web to a first pass at interacting with the companion. The project paused there.",
+      "That pause left a useful brief for any return. Start with one daily exchange worth repeating. The choice of screens can wait."
+    ],
+    "illustration": "A tiny companion blinks under a quilt as hearts rise.",
+    "dates": [
+      "2025-07-03",
+      "2025-07-07"
+    ]
+  },
+  "better-finder": {
+    "heading": "When zero matches is the wrong answer",
+    "paragraphs": [
+      "A page can look like one document and still contain several places a search tool has to enter separately. What should the search box say when one of them is out of reach?",
+      "BetterFinder began as a Chrome extension prototype. It searched inside frames and shadow roots, highlighted matches without damaging the page and added keyboard shortcuts for moving between results.",
+      "The lasting lesson was about the empty result. Before a reader can trust “no matches”, they need to know how much of the page the tool actually searched."
+    ],
+    "illustration": "A brass lens enlarges highlighted lines in an open book.",
+    "dates": [
+      "2025-08-30",
+      "2025-09-12"
+    ]
+  }
+}

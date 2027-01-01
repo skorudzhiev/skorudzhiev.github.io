@@ -1,0 +1,152 @@
+---
+import { indieProjects } from "../data/indie";
+import notes from "../data/indie-notes.json";
+import "../styles/indie-book.css";
+
+import { chapters } from "../data/indie-chapters";
+
+const projects = chapters.flatMap(([chapter, section, , , ids], ch) =>
+  ids.map(id => {
+    const project = indieProjects.find(p => p.id === id);
+    if (!project) throw new Error(`Missing Indie Log project ${id}`);
+    const note = notes[id];
+    const milestones = project.milestones.filter(item => note.dates.includes(item.date));
+    if (!milestones.length) throw new Error(`No dated milestones for ${id}`);
+    const words = note.heading.split(" ");
+    const end = words.pop();
+    return {project, note, milestones, heading:words.join(" "), end, chapter, section, ch};
+  })
+);
+const group = (ch: number) => projects.slice(ch * 3, ch * 3 + 3);
+const number = (n: number) => String(n).padStart(2, "0");
+const date = (d: string) => new Date(d + "T12:00Z").toLocaleDateString("en-GB", {day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+const art = "/assets/images/indie/book/";
+---
+<section id="journal" aria-label="Pop-up journal">
+  <h1 class="book-sr">Fifteen projects. Three years. Still curious.</h1>
+  {chapters.map(([key, title, lead, special], ch) => {
+    // Serve the opening spread immediately. Other leaves remain inert until requested.
+    const Wrapper = ch === 0 ? "div" : "template";
+    return (
+    <Wrapper class={ch === 0 ? "book-mount" : undefined} data-page={"chapter-"+key}>
+      <div class="book-page chapter" data-ch={ch} data-key={key} data-label={title}>
+        <div class="pocket-head">
+          <a href="#book-index">☷ &nbsp;Index</a>
+          <button type="button" data-surprise>⚄ &nbsp;Surprise me</button>
+        </div>
+        <h2 tabindex="-1">{lead} <em>{special}</em></h2>
+        <div class="panorama">
+          <div class="landmarks" data-swipe>
+            <img class="poster" alt="" width="1585" height="992" />
+            <a href="#book-index" class="book-index-hit" aria-label="Project index"></a>
+            <button type="button" class="surprise-hit" data-surprise aria-label="Surprise me"></button>
+            <button type="button" class="theme-hit" data-theme-button aria-label="Change lighting"></button>
+            {group(ch).map(({project}, slot) =>
+              <a class="landmark" style={`--slot:${slot}`} href={"#note-"+project.id} aria-label={"Read "+project.title}></a>
+            )}
+          </div>
+        </div>
+        <div class="pocket-list">
+          {group(ch).map(({project, note}, slot) =>
+            <a href={"#note-"+project.id} style={`--slot:${slot}`}>
+              <img src={art+project.id+"-thumb.webp"} width="54" height="58" alt="" />
+              <span><strong>{project.title}</strong><small>{note.heading}</small></span>
+              <i aria-hidden="true">›</i>
+            </a>
+          )}
+        </div>
+        <div class="page-steps">
+          <a data-back href={"#chapter-"+chapters[(ch+4)%5][0]} aria-label="Previous chapter">←</a>
+          <span>{number(ch+1)} / 05 &nbsp; · &nbsp; {title}</span>
+          <a data-forward href={"#chapter-"+chapters[(ch+1)%5][0]} aria-label="Next chapter">→</a>
+        </div>
+      </div>
+    </Wrapper>
+    );
+  })}
+
+  <div class="book-tools">
+    <button type="button" class="motion-switch" aria-pressed="true">Ⅱ Pause motion</button>
+    <span class="book-hint">Drag to turn the page or choose a miniature</span>
+    <a href="#book-index" class="all-notes">All 15 stories ↗</a>
+  </div>
+  <span class="book-sr" role="status" aria-live="polite"></span>
+
+  <noscript><a href="#ledger">Explore all fifteen projects in the ledger ↓</a></noscript>
+  <template data-page="book-index">
+    <div class="book-page contents" data-label="Project index">
+      <header><a data-return href="#chapter-workshop">← Back to the book</a><button type="button" data-surprise>⚄ &nbsp;Surprise me</button></header>
+      <h2 tabindex="-1">The <em>index.</em></h2>
+      {chapters.map(([key,title],ch) =>
+        <div class="book-group">
+          <a class="book-section" href={"#chapter-"+key}>{number(ch+1)} &nbsp; {title}</a>
+          {group(ch).map(({project}) =>
+            <a href={"#note-"+project.id}>
+              <img width="48" height="51" src={art+project.id+"-thumb.webp"} alt="" />
+              <span>{project.title}<small>{project.statusLabel}</small></span>
+            </a>
+          )}
+        </div>
+      )}
+      <a class="to-ledger" href="#ledger">Filter the full project ledger ↓</a>
+    </div>
+  </template>
+
+  {projects.map(({project:p, note, milestones, heading, end, chapter, section, ch}, i) => {
+    const prev = projects[(i+projects.length-1)%projects.length].project;
+    const next = projects[(i+1)%projects.length].project;
+    return (
+      <template data-page={"note-"+p.id}>
+        <div class="book-page binding" data-ch={ch} data-position={i} data-label={p.title}>
+          <div class="folio">
+            <div class="leaf verso">
+              <header>
+                <a data-return href={"#chapter-"+chapter}>← {section}</a>
+                <span class="tiny">Chapter {number(ch+1)}</span>
+                <a href="#book-index">Index ☷</a>
+              </header>
+              <div class="plate">
+                <h2 tabindex="-1">{p.title}</h2>
+                <div class="sceneBox" role="img" aria-label={note.illustration} data-swipe>
+                  <canvas class="landscape" width="880" height="700"></canvas>
+                  <img class="model" width="627" height="670" src={art+p.id+".webp"} alt="" />
+                </div>
+                <div class="role">{p.role}</div>
+              </div>
+              <footer>
+                <span>{p.statusLabel}</span>
+                {p.links.map(link => <a href={link.href} target="_blank" rel="noopener noreferrer">{p.id==="pangolines"?"Public build":"Visit "+p.title} ↗</a>)}
+                <button type="button" class="motion-switch">Ⅱ Pause motion</button>
+              </footer>
+            </div>
+            <div class="leaf recto">
+              <header>
+                <a class="book-logo" href={"#chapter-"+chapter}><i>✳</i> Stoyan’s Indie Log</a>
+                <button type="button" data-surprise>⚄ &nbsp;Surprise me</button>
+              </header>
+              <article class="prose">
+                <div class="stamp">Field note {number(i+1)} &nbsp; ✳ &nbsp; {date(p.startedAt)}{p.lastUpdatedAt !== p.startedAt && " – "+date(p.lastUpdatedAt)}</div>
+                <h3>{heading} <em>{end}</em></h3>
+                {note.paragraphs.map(text => <p>{text}</p>)}
+                <details>
+                  <summary>From the log · {milestones.length} {milestones.length===1?"entry":"entries"}</summary>
+                  <dl>{milestones.map(m => <div><dt>{date(m.date)}</dt><dd>{m.label}</dd></div>)}</dl>
+                  <a href={"#project-"+p.id}>Full project record ↓</a>
+                </details>
+              </article>
+              <footer>
+                <a data-back href={"#note-"+prev.id}>← {prev.title}</a>
+                <span class="folioNum">{number(i+1)} / 15</span>
+                <a data-forward href={"#note-"+next.id}>{next.title} →</a>
+              </footer>
+            </div>
+          </div>
+          <div class="ribbon" aria-hidden="true">✦</div>
+        </div>
+      </template>
+    )
+  })}
+</section>
+<script>
+  import "../scripts/indie/reader.js";
+</script>
