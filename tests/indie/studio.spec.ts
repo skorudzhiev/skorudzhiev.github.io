@@ -70,13 +70,17 @@ test("the train travels between stops and page motion pauses it and the active m
   await expect.poll(engine).toBeLessThan(990);
   await expect.poll(engine).toBeGreaterThan(660);
   await page.locator('[aria-controls="year-2026"]').click();
-  await expect.poll(engine).toBeGreaterThan(1250);
+  // The mobile 2025 stop is around x=1323. Pass it before pausing
+  // so choosing 2025 must move the train back on both layouts.
+  await expect.poll(engine).toBeGreaterThan(1450);
   await control.click();
   const position = await engine();
   await page.waitForTimeout(240);
   expect(await engine()).toBe(position);
   await page.locator('[aria-controls="year-2025"]').click();
-  expect(await engine()).toBeLessThan(position);
+  const middle = await engine();
+  expect(middle).toBeGreaterThan(1000);
+  expect(middle).toBeLessThan(position);
   await page.locator("#bench").evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
   const crane = page.locator('[aria-controls="bench-dropstead"]');
   await crane.focus();
