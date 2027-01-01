@@ -41,11 +41,11 @@ expect(
 );
 expect(
   indieHtml.includes('id="project-pangolines" data-project-card data-tier="active"'),
-  "A Vercel-only Ricoscale build must remain active rather than shipped.",
+  "A Vercel-only Pangolines build must remain active rather than shipped.",
 );
 expect(
   !indieHtml.includes('id="story-pangolines"'),
-  "A Vercel-only Ricoscale build must not be featured as a shipped story.",
+  "A Vercel-only Pangolines build must not be featured as a shipped story.",
 );
 expect(
   (indieHtml.match(/data-disclosure="private-product-facts"/g) ?? []).length === 10,

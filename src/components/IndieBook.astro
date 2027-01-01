@@ -115,7 +115,7 @@ const art = "/assets/images/indie/book/";
               </div>
               <footer>
                 <span>{p.statusLabel}</span>
-                {p.links.map(link => <a href={link.href} target="_blank" rel="noopener noreferrer">{p.id==="pangolines"?"Public build":"Visit "+p.title} ↗</a>)}
+                {p.links.map(link => <a href={link.href} target="_blank" rel="noopener noreferrer">{p.id==="pangolines"?link.label:"Visit "+p.title} ↗</a>)}
                 <button type="button" class="motion-switch">Ⅱ Pause motion</button>
               </footer>
             </div>
