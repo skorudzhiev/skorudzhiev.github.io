@@ -134,10 +134,15 @@ function preview(button, replay = false) {
 function resetPreview() {
   preview(shelves.querySelector('[aria-pressed="true"]'));
 }
-shelves.addEventListener("pointerover", (event) => {
+// Scrolling a shelf under a stationary cursor must not replace a focus preview.
+shelves.addEventListener("pointermove", (event) => {
   if (event.pointerType !== "touch") preview(event.target.closest("button"));
 });
-shelves.addEventListener("pointerleave", resetPreview);
+shelves.addEventListener("pointerleave", (event) => {
+  if (event.pointerType === "touch") return;
+  if (shelves.contains(document.activeElement)) preview(document.activeElement.closest("button"));
+  else resetPreview();
+});
 shelves.addEventListener("focusin", (event) => preview(event.target.closest("button")));
 shelves.addEventListener("focusout", (event) => {
   if (!shelves.contains(event.relatedTarget)) resetPreview();

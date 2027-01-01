@@ -28,7 +28,7 @@ let paused = reduced.matches,
   visible = true,
   gesture,
   turn,
-  suppressClick = 0;
+  draggedPointer = null;
 const still = () => paused || reduced.matches;
 
 function stop() {
@@ -392,10 +392,14 @@ function settle(end) {
   active.frame = requestAnimationFrame(step);
 }
 
+// A drag may synthesize a click. A fresh press, even on a toolbar control,
+// always starts a separate interaction.
+book.addEventListener("pointerdown", (e) => {
+  if (e.isPrimary) draggedPointer = null;
+});
 mount.addEventListener("pointerdown", (e) => {
   const zone = pocket.matches && page.classList.contains("chapter") ? page : e.target.closest("[data-swipe]");
   if (!page.contains(e.target) || !zone || !e.isPrimary || e.button !== 0 || turn) return;
-  suppressClick = 0;
   gesture = {
     zone,
     id: e.pointerId,
@@ -436,7 +440,7 @@ function release(e) {
   if (!g || g.id !== e.pointerId) return;
   gesture = null;
   if (!g.dir) return;
-  suppressClick = performance.now() + 240;
+  draggedPointer = e.type === "pointerup" ? g.id : null;
   const commit =
     e.type === "pointerup" && (g.p > 0.38 || (g.p > 0.045 && e.timeStamp - g.time < 90 && g.speed > 0.32));
   if (turn) settle(commit ? 1 : 0);
@@ -447,7 +451,8 @@ mount.addEventListener("pointercancel", release);
 
 document.addEventListener("click", (e) => {
   if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-  if (book.contains(e.target) && e.detail && performance.now() < suppressClick) {
+  if (book.contains(e.target) && e.detail && draggedPointer !== null && e.pointerId === draggedPointer) {
+    draggedPointer = null;
     e.preventDefault();
     return;
   }

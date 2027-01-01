@@ -90,10 +90,16 @@ test("touch drags turn the entire portrait leaf, cancel and allow vertical scrol
   await expect(page.locator(".chapter[inert]")).toHaveCount(0);
   await animated(page, "The Workshop");
   await touch("touchStart", 316, 430);
-  await touch("touchMove", 94, 430);
+  // Give the browser a swipe with measurable velocity across frames.
+  for (let step = 1; step <= 6; step++) {
+    await page.waitForTimeout(20);
+    await touch("touchMove", 316 - step * 37, 430);
+  }
   await touch("touchEnd");
   await animated(page, "The Arcade");
-  await page.locator(".pocket-list a").nth(1).tap();
+  const tumbleworks = page.locator(active).locator('.pocket-list a[href="#note-dropstead"]');
+  await expect(tumbleworks).toBeInViewport();
+  await tumbleworks.tap();
   await animated(page, "Tumbleworks");
   await touch("touchStart", 158, 355);
   // Dispatch a continuous vertical drag across several compositor frames.
