@@ -178,17 +178,17 @@ const indieProjectRecords: IndieProject[] = [
     status: "live",
     statusLabel: "Live product",
     startedAt: "2025-08-04",
-    lastUpdatedAt: "2026-12-08",
+    lastUpdatedAt: "2026-12-28",
     summary:
       "A Chrome extension that gives Google Keep stronger folder organization, focused note workflows, and local-first preferences.",
     currentState:
-      "Latest merged extension work prepares version 0.0.8.7 and fixes adding a third active Free item in migrated workspaces, preserving saved organization and the three-item limit. Active rows also appear reliably after loading. The native Keep label visibility correction and production packaging safeguards remain included; publication of the latest Store package has not been independently confirmed. Website guidance now explains current Free limits, preserved and exportable saved items, and explicit trial activation without historical version numbers. The Christmas annual offer remains €24 for the first year, then €48/year, through December 31, 2026, Europe/Sofia, with clearer email-code sign-in. A separate, unchecked offers opt-in keeps promotional consent independent from release announcements and account access. No retention, conversion, or sales improvement is established.",
+      "Merged version 0.0.8.8 work offers eligible users the existing seven-day Pro trial during initial label selection, with Free setup and Skip for now directly available. Initial choices and the next setup step are saved together, and search, focus, and selections survive access changes. Established workspaces and paid accounts awaiting local access do not receive the first-run invitation. Earlier migrated Free-workspace and native Keep label fixes remain included; publication of the latest Store package has not been independently confirmed. The Christmas annual offer had a December 31, 2026 deadline in Europe/Sofia; its promotional checkout window has now passed. A separate, unchecked offers opt-in keeps promotional consent independent from release announcements and account access. No retention, conversion, or sales improvement is established.",
     progressStage: 5,
     progressLabel: "Shipped, listening, improving",
     lesson:
       "Browser-extension quality depends as much on defensive DOM behavior and clear permission boundaries as it does on the visible feature.",
     nextObjective:
-      "Confirm the latest Store package and observe migrated Free workspaces, explicit trial signup, and the seasonal offer before drawing outcome conclusions.",
+      "Confirm Store publication of 0.0.8.8 and observe first-run Free setup and explicitly requested trials before drawing outcome conclusions.",
     capabilities: ["Chrome extension", "Svelte", "Local-first", "Fixture E2E"],
     milestones: [
       {
@@ -285,6 +285,11 @@ const indieProjectRecords: IndieProject[] = [
         date: "2026-12-08",
         label: "Plan guidance and promotional consent become clearer",
         description: "Website changes explain current Free limits and trial activation, simplify the Christmas deadline, and clarify email-code sign-in. An independent, unchecked offers checkbox separates promotional consent from release announcements and account access; adding the opt-in does not send promotional mail.",
+      },
+      {
+        date: "2026-12-28",
+        label: "First-run trial discovery preserves the Free path",
+        description: "Merged 0.0.8.8 work presents an eligible seven-day Pro trial alongside initial label selection, preserving direct Free setup, Skip for now, and saved choices across access changes. The invitation stays out of established workspaces. Store upload remains a separate step, and merged tests do not establish adoption gains.",
       },
     ],
     metrics: [
@@ -1201,7 +1206,7 @@ const indieProjectRecords: IndieProject[] = [
   },
 ];
 
-export const indieSnapshotDate = "2026-12-18";
+export const indieSnapshotDate = "2027-01-01";
 
 function validateIndieProjectRecords(projects: IndieProject[]) {
   const ids = new Set<string>();
