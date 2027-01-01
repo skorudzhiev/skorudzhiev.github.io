@@ -515,18 +515,18 @@ const indieProjectRecords: IndieProject[] = [
     status: "public-preview",
     statusLabel: "Public build",
     startedAt: "2025-03-29",
-    lastUpdatedAt: "2026-08-02",
+    lastUpdatedAt: "2027-01-01",
     summary:
-      "A modern browser reinterpretation of Pang, rebuilt around responsive controls, hand-authored biomes, bubble physics, and a tiny pangolin hero.",
+      "Pip has eight lanterns to light and a lost hatchling to get home. Each shot can split a bubble into two smaller ones to dodge.",
     currentState:
-      "Arcade and campaign play, power-ups, responsive canvas behavior, deterministic biomes, and a complete visual redesign are available in a public browser build.",
+      "The Lantern Trail is playable now. Each of its eight chapters has four levels and a guardian fight. Light a lantern to unlock a power or a companion. Your browser saves each cleared stage, so you can leave the trail and pick up where you stopped.",
     progressStage: 5,
-    progressLabel: "Playable, polished, expanding",
+    progressLabel: "The Lantern Trail · 40 stages",
     lesson:
-      "Game polish comes from systems agreeing: movement, collisions, camera, effects, responsive layout, and art direction all have to reinforce the same rhythm.",
+      "A single volley could leave twelve scores floating over the next target. Adding nearby hits together kept the reward visible and gave players a clear view of the next bounce.",
     nextObjective:
-      "Use play feedback to decide whether the next investment belongs in level variety, feel, or long-term progression.",
-    capabilities: ["Browser game", "Vue", "Canvas", "Deterministic visuals"],
+      "Watch how new players handle the first split and whether they spot the warning before a guardian strikes.",
+    capabilities: ["Story", "Arcade", "Classic", "Keyboard and touch", "Offline play"],
     milestones: [
       {
         date: "2025-03-29",
@@ -543,6 +543,11 @@ const indieProjectRecords: IndieProject[] = [
         label: "Neon Canopy",
         description: "A cohesive procedural-biome redesign landed across desktop and mobile layouts.",
       },
+      {
+        date: "2027-01-01",
+        label: "The Lantern Trail",
+        description: "Eight guardians, three new companions and a map of the journey. Each guardian has a painted arena and a distinct attack pattern.",
+      },
     ],
     metrics: [
       {
@@ -556,7 +561,7 @@ const indieProjectRecords: IndieProject[] = [
       {
         label: "Build availability",
         value: "Public web build",
-        asOf: "2026-08-02",
+        asOf: "2027-01-01",
         sourceNote: "Verified public build and tests",
         approved: true,
         category: "progress",
@@ -566,8 +571,12 @@ const indieProjectRecords: IndieProject[] = [
     featured: false,
     accent: "#2c8c80",
     icon: "/assets/images/indie/icons/pangolines-icon.png",
-    image: "/assets/images/indie/pangolines.png",
-    imageAlt: "Pangolines gameplay in the neon forest biome",
+    image: "/assets/images/indie/pangolines-veilfin.webp",
+    imageAlt: "Suri dodges striped lanes of falling water beneath a giant manta ray in a blue cave.",
+    screenshots: [
+      { src: "/assets/images/indie/pangolines-trail.webp", alt: "Pip at the third stop on the map with two lanterns lit and the first companion unlocked.", caption: "The Lantern Trail" },
+      { src: "/assets/images/indie/pangolines-veilfin.webp", alt: "Suri dodges striped lanes of falling water beneath a giant manta ray in a blue cave.", caption: "Veilfin, guardian of the falls" },
+    ],
     imagePosition: "center",
   },
   {
@@ -1201,7 +1210,7 @@ const indieProjectRecords: IndieProject[] = [
   },
 ];
 
-export const indieSnapshotDate = "2026-12-18";
+export const indieSnapshotDate = "2027-01-01";
 
 function validateIndieProjectRecords(projects: IndieProject[]) {
   const ids = new Set<string>();

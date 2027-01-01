@@ -58,6 +58,7 @@ export interface IndieProject {
   image?: string;
   imageAlt?: string;
   imagePosition?: string;
+  screenshots?: { src: string; alt: string; caption: string }[];
   supportingSystems?: string[];
 }
 

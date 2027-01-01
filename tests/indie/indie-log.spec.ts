@@ -117,3 +117,20 @@ test("keeps external links explicit and honors reduced motion", async ({ page })
     expect(rel).toContain("noopener");
   }
 });
+
+test("links the Lantern Trail note to the playable game and shows both release screenshots", async ({ page }) => {
+  await page.goto("/indie/#note-pangolines");
+  const spread = page.locator(".book-mount");
+  await expect(spread.locator(".prose")).toContainText("The Lantern Trail is live");
+  await expect(spread.getByRole("link", { name: /Play Pangolines/ })).toHaveAttribute("href", "https://pangolines.vercel.app/");
+  const project = page.locator("#project-pangolines");
+  await project.locator("summary").click();
+  await expect(project.locator(".milestone-list li").last()).toContainText("The Lantern Trail");
+  const images = project.locator(".ledger-screens img");
+  await expect(images).toHaveCount(2);
+  for (const image of await images.all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate(node => (node as HTMLImageElement).naturalWidth)).toBe(1280);
+  }
+  await expect(page.locator('[data-disclosure="private-product-facts"] .ledger-screens')).toHaveCount(0);
+});

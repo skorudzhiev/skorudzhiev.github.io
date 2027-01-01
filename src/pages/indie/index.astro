@@ -267,6 +267,18 @@ function shortDate(value: string) {
                 <summary><span>Project notes</span><i aria-hidden="true">+</i></summary>
                 <div class="ledger-details">
                   <p class="ledger-current">{project.currentState}</p>
+                  {project.disclosure === "public-product" && project.screenshots?.length && (
+                    <div class="ledger-screens">
+                      {project.screenshots.map(({ src, alt, caption }) => (
+                        <figure>
+                          <a href={src} target="_blank" rel="noopener noreferrer">
+                            <img src={src} alt={alt} width="1280" height="720" loading="lazy" />
+                          </a>
+                          <figcaption>{caption}</figcaption>
+                        </figure>
+                      ))}
+                    </div>
+                  )}
                   <dl class="ledger-metrics">
                     {approvedMetrics(project).map((metric) => (
                       <div><dt>{metric.label}</dt><dd>{metric.value}</dd><small>as of {shortDate(metric.asOf)}</small></div>

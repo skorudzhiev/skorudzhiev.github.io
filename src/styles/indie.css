@@ -1104,6 +1104,16 @@ summary i {
 .ledger-current {
   margin: 8px 0;
 }
+.ledger-screens {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(224px, 100%), 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+.ledger-screens figure { margin: 0; }
+.ledger-screens a { display: block; cursor: zoom-in; }
+.ledger-screens img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.ledger-screens figcaption { margin-top: 5px; font-size: .9em; font-style: italic; }
 .ledger-metrics {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
